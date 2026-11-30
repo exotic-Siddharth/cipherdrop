@@ -28,7 +28,7 @@ ARG SECURITY_TXT_CONTACT=
 ARG SECURITY_TXT_POLICY=
 RUN npm run build -w @cipherdrop/web
 
-FROM nginx:1.31-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7 AS runtime
+FROM nginx:1.31-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae AS runtime
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY deploy/nginx.conf /etc/nginx/conf.d/cipherdrop.conf
 COPY --from=build /repo/apps/web/dist /usr/share/nginx/html

@@ -6,7 +6,7 @@
 # checks it). No `syntax` parser directive, as in apps/api/Dockerfile: the build uses the builder's own Dockerfile
 # frontend.
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS build
 WORKDIR /repo
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/crypto/package.json packages/crypto/
